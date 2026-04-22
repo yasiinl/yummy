@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="imgs/logo.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Yummy – Discover World Recipes</title>
+</head>
+<body class="no-scroll">
+
+    <!-- Full-page Initial Loader -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- In-page loader for API transitions -->
+    <div id="inner-loading-screen" class="inner-loader" aria-hidden="true">
+        <div class="loader-ring"></div>
+    </div>
+
+    <!-- Fixed Top Navigation -->
+    <header id="site-header" class="site-header">
+        <div class="header-inner">
+            <div class="logo" onclick="navigate('home')">
+                <img src="imgs/logo.png" alt="Yummy">
+                <span>Yummy</span>
+            </div>
+
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <ul>
+                    <li data-action="home" class="active">Home</li>
+                    <li data-action="search">Search</li>
+                    <li data-action="categories">Categories</li>
+                    <li data-action="area">World Cuisine</li>
+                    <li data-action="ingredients">Ingredients</li>
+                </ul>
+            </nav>
+
+            <div class="header-right">
+                <button class="btn-contact" data-action="contact">Contact Us</button>
+                <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile drawer -->
+        <div class="mobile-drawer" id="mobile-drawer">
+            <ul>
+                <li data-action="home">Home</li>
+                <li data-action="search">Search</li>
+                <li data-action="categories">Categories</li>
+                <li data-action="area">World Cuisine</li>
+                <li data-action="ingredients">Ingredients</li>
+                <li data-action="contact">Contact Us</li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero (only shown on Home) -->
+    <section id="hero" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-body">
+            <p class="hero-eyebrow">World-Class Recipes</p>
+            <h1>Cook Something <em>Amazing</em> Today.</h1>
+            <p class="hero-sub">Browse thousands of recipes from every corner of the world, one click away.</p>
+            
+            <div class="hero-actions">
+                <div class="hero-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="hero-search-input" placeholder="Search for a recipe (e.g. Pasta)...">
+                </div>
+                <button class="btn-primary" id="btn-surprise"><i class="fa-solid fa-dice"></i> Surprise Me!</button>
+            </div>
+
+            <div class="hero-quick-filters">
+                <span>Popular:</span>
+                <button class="quick-filter" data-cat="Beef">Beef</button>
+                <button class="quick-filter" data-cat="Chicken">Chicken</button>
+                <button class="quick-filter" data-cat="Vegetarian">Vegetarian</button>
+                <button class="quick-filter" data-cat="Dessert">Dessert</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page content -->
+    <main id="page" class="page">
+        <!-- Dynamic section header -->
+        <div id="page-header" class="page-header">
+            <h2 id="section-title">Latest Recipes</h2>
+            <div class="title-bar"></div>
+        </div>
+
+        <!-- Search inputs (injected when needed) -->
+        <div id="search-container"></div>
+
+        <!-- Results grid / detail view (always injected here) -->
+        <div id="row-data" class="row-data"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <span class="footer-logo">Yummy</span>
+                <p>Discover. Cook. Enjoy.</p>
+            </div>
+            <div class="footer-social">
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; 2026 Yummy. All rights reserved.</p>
+    </footer>
+
+    <script src="js/index.js"></script>
+</body>
+</html>
